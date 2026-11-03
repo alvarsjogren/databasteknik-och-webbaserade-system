@@ -1,4 +1,10 @@
-DROP TABLE IF EXISTS categories CASCADE;
+DROP TABLE IF EXISTS categories, my_games CASCADE;
+
+
+CREATE TABLE my_games (
+    game_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    game_name VARCHAR(100)
+);
 
 --
 -- Kategori för spelen
