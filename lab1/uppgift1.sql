@@ -1,4 +1,4 @@
-CREATE DATABASE spel;
+DROP TABLE IF EXISTS categories CASCADE;
 
 --
 -- Kategori för spelen
