@@ -52,16 +52,24 @@ INSERT INTO categories (category_name) VALUES
 INSERT INTO publishers (publisher_name) VALUES
     ('Mojang Studios'),
     ('Bethesda Softworks'),
-    ('CD Projekt');
+    ('CD Projekt'),  
+    ('Team Cherry'),
+    ('Nintendo');
 
 
-INSERT INTO my_games (game_name, time_played, publisher_id) VALUES ('Minecraft', '1337 hours', 1);
-INSERT INTO my_games (game_name, time_played, publisher_id) VALUES ('Fallout 4', '213 hours', 2);
+INSERT INTO my_games (game_name, time_played, publisher_id) VALUES
+    ('Minecraft', '1337 hours', 1),
+    ('Fallout 4', '213 hours', 2),
+    ('The Witcher 3', '180 hours', 3),
+    ('Skyrim', '95 hours', 2),             
+    ('Cyberpunk 2077', '70 hours', 3),
+    ('Hollow Knight', '45 hours', 4);      
+
 
 INSERT INTO game_categories (game_id, category_id) VALUES
-    (1, 3),
-    (1, 5),
-    (1, 6),
-    (2, 1),
-    (2, 2),
-    (2, 6);
+    (1, 3), (1, 5), (1, 6),
+    (2, 1), (2, 2), (2, 6),
+    (3, 1), (3, 2), (3, 6),
+    (4, 1), (4, 6),
+    (5, 1), (5, 2), (5, 6),
+    (6, 2), (6, 4);
