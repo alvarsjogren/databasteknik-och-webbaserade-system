@@ -16,7 +16,6 @@ CREATE TABLE publishers (
     publisher_name VARCHAR(100) NOT NULL
 );
 
-
 --
 -- Mina spel
 --
@@ -26,7 +25,6 @@ CREATE TABLE my_games (
     time_played INTERVAL NOT NULL DEFAULT '0 hours',
     publisher_id INT REFERENCES publishers(publisher_id)
 );
-
 
 --
 -- Kopplings tabell för spel kategorier
