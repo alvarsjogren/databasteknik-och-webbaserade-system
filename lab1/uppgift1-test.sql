@@ -10,8 +10,17 @@ DELETE FROM publishers WHERE publisher_id = 5;
 
 SELECT publisher_name FROM publishers;
 
-SELECT game_name FROM my_games;
+SELECT * FROM game_categories;
 
-DELETE FROM my_games WHERE game_id = 1; -- Kommer inte fungera
+DELETE FROM categories WHERE category_id = 1;
 
-DELETE FROM publishers WHERE publisher_id = 2; -- Kommer inte fungera 
+SELECT * FROM game_categories;
+
+INSERT INTO my_games (game_name, time_played, publisher_id) VALUES ('Stardew Valley', '60 hours', 420);
+-- Nekas: publisher_id 420 existerar inte
+
+DELETE FROM my_games WHERE game_id = 1;
+-- Nekas: game_categories har främmande nycklar som pekar på game_id 1
+
+DELETE FROM publishers WHERE publisher_id = 2;
+-- Nekas: spel i my_games har främmande nycklar som pekar på publisher_id 2

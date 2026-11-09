@@ -31,7 +31,7 @@ CREATE TABLE my_games (
 --
 CREATE TABLE game_categories (
     game_id     INT REFERENCES my_games(game_id),
-    category_id INT REFERENCES categories(category_id),
+    category_id INT REFERENCES categories(category_id) ON DELETE CASCADE,
     PRIMARY KEY (game_id, category_id)
 );
 
