@@ -23,7 +23,7 @@ CREATE TABLE my_games (
     game_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     game_name VARCHAR(100) NOT NULL,
     time_played INTERVAL NOT NULL DEFAULT '0 hours',
-    publisher_id INT REFERENCES publishers(publisher_id)
+    publisher_id INT REFERENCES publishers(publisher_id) ON DELETE SET NULL
 );
 
 --
