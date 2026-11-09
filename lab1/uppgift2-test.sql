@@ -39,3 +39,27 @@ FROM employees
 WHERE title LIKE '%Vice%'
    OR title LIKE '%President%'
    OR title LIKE '%Manager%';
+
+
+--2.8
+SELECT products.product_name, products.unit_price, products.unit_price * 1.07 
+AS new_unit_price 
+FROM products;
+
+
+--2.9
+SELECT products.product_name, products.unit_price * products.units_in_stock 
+AS inventory_unit_price 
+FROM products;
+
+
+-- 2.10
+SELECT products.product_name, products.units_in_stock, products.reorder_level
+FROM products 
+WHERE reorder_level > units_in_stock;
+
+
+-- 2.11
+SELECT products.product_name, products.units_in_stock, products.units_on_order, products.reorder_level
+ FROM products 
+ WHERE reorder_level > (units_in_stock + units_on_order);
