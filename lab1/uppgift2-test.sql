@@ -81,7 +81,7 @@ WHERE product_name = 'Gravad lax';
 
 -- 2.14
 -- Maybe later
-
+;
 
 -- 2.15
 SELECT COUNT(employees.title) 
@@ -94,9 +94,38 @@ WHERE title = 'Sales Representative';
 SELECT SUM(order_details.unit_price * order_details.quantity) 
 FROM order_details 
 JOIN orders ON (orders.order_id = order_details.order_id)
-WHERE order_date = '12-12-1996'
+WHERE order_date = '12-12-1996';
 
 
 -- 2.17
 -- 2.18
 -- Maybe later
+;
+
+
+-- 2.19
+SELECT products.product_name, products.unit_price
+FROM products 
+WHERE category_id = '4';
+
+UPDATE products 
+SET unit_price = unit_price * 1.20
+WHERE category_id = '4';
+
+SELECT products.product_name, products.unit_price
+FROM products 
+WHERE category_id = '4';
+
+
+-- 2.20
+SELECT products.product_name, products.unit_price
+FROM products
+JOIN suppliers ON (suppliers.supplier_id = products.supplier_id)
+WHERE suppliers.company_name = 'Tokyo Traders';
+
+UPDATE products 
+SET unit_price = unit_price * 1.10
+WHERE products.supplier_id = (
+   SELECT suppliers.supplier_id 
+   FROM suppliers 
+   WHERE company_name = 'Tokyo Traders');
