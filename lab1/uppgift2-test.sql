@@ -49,7 +49,7 @@ FROM products;
 
 --2.9
 SELECT products.product_name, products.unit_price * products.units_in_stock 
-AS inventory_unit_price 
+AS inventory_value
 FROM products;
 
 
@@ -73,7 +73,7 @@ WHERE product_name = 'Lakkalikööri';
 
 
 -- 2.13
-SELECT suppliers.company_name 
+SELECT suppliers.company_name, suppliers.company_name
 FROM products 
 JOIN suppliers ON (suppliers.supplier_id = products.supplier_id) 
 WHERE product_name = 'Gravad lax';
@@ -94,7 +94,7 @@ WHERE title = 'Sales Representative';
 SELECT SUM(order_details.unit_price * order_details.quantity) 
 FROM order_details 
 JOIN orders ON (orders.order_id = order_details.order_id)
-WHERE order_date = '12-12-1996';
+WHERE order_date = '1996-12-12';
 
 
 -- 2.17
@@ -106,15 +106,15 @@ WHERE order_date = '12-12-1996';
 -- 2.19
 SELECT products.product_name, products.unit_price
 FROM products 
-WHERE category_id = '4';
+WHERE category_id = 4;
 
 UPDATE products 
 SET unit_price = unit_price * 1.20
-WHERE category_id = '4';
+WHERE category_id = 4;
 
 SELECT products.product_name, products.unit_price
 FROM products 
-WHERE category_id = '4';
+WHERE category_id = 4;
 
 
 -- 2.20
@@ -129,3 +129,8 @@ WHERE products.supplier_id = (
    SELECT suppliers.supplier_id 
    FROM suppliers 
    WHERE company_name = 'Tokyo Traders');
+
+SELECT products.product_name, products.unit_price
+FROM products
+JOIN suppliers ON (suppliers.supplier_id = products.supplier_id)
+WHERE suppliers.company_name = 'Tokyo Traders';
