@@ -61,5 +61,42 @@ WHERE reorder_level > units_in_stock;
 
 -- 2.11
 SELECT products.product_name, products.units_in_stock, products.units_on_order, products.reorder_level
- FROM products 
- WHERE reorder_level > (units_in_stock + units_on_order);
+FROM products 
+WHERE reorder_level > (units_in_stock + units_on_order);
+
+
+-- 2.12
+SELECT categories.category_name 
+FROM products 
+JOIN categories ON (categories.category_id = products.category_id) 
+WHERE product_name = 'Lakkalikööri';
+
+
+-- 2.13
+SELECT suppliers.company_name 
+FROM products 
+JOIN suppliers ON (suppliers.supplier_id = products.supplier_id) 
+WHERE product_name = 'Gravad lax';
+
+
+-- 2.14
+-- Maybe later
+
+
+-- 2.15
+SELECT COUNT(employees.title) 
+FROM employees 
+WHERE title = 'Sales Representative';
+
+
+-- 2.16
+-- I chose not to include the discount since the task asks for total value, not earnings
+SELECT SUM(order_details.unit_price * order_details.quantity) 
+FROM order_details 
+JOIN orders ON (orders.order_id = order_details.order_id)
+WHERE order_date = '12-12-1996'
+
+
+-- 2.17
+-- 2.18
+-- Maybe later
