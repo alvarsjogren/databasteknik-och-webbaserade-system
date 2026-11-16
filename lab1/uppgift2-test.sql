@@ -73,7 +73,7 @@ WHERE product_name = 'Lakkalikööri';
 
 
 -- 2.13
-SELECT suppliers.company_name, suppliers.company_name
+SELECT products.product_name, suppliers.company_name
 FROM products 
 JOIN suppliers ON (suppliers.supplier_id = products.supplier_id) 
 WHERE product_name = 'Gravad lax';
