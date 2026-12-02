@@ -1,0 +1,29 @@
+@model List<Game>
+@{
+    ViewData["Title"] = "My Games";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome, here you can see my games</h1>
+</div>
+
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Hours Played</th>
+        <th>Publisher</th>
+        <th>Category</th>
+    </tr>
+    
+    @foreach (var game in Model)
+    {
+        <tr>
+            <td>@game.Id</td>
+            <td>@game.Name</td>
+            <td>@game.HoursPlayed</td>
+            <td>@game.Publisher.Name</td>
+            <td>@string.Join(", ", game.Categories.Select(category => category.Name))</td>
+        </tr>
+    }
+</table>
