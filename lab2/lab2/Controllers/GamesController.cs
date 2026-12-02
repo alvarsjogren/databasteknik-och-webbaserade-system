@@ -9,6 +9,14 @@ public class GamesController : Controller
     {
         return View(GameLibrary.Games);
     }
-    
+    public IActionResult Details(int id)
+    {
+        return View(GameLibrary.Games.FirstOrDefault(game => game.Id == id));
+    }
+
+    public IActionResult Create()
+    {
+        return View();
+    }
     
 }
