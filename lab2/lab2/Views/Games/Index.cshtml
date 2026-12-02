@@ -18,7 +18,8 @@
     {
         <tr>
             <td>@game.Id</td>
-            <td>@game.Name</td>
+            
+            <td><a asp-action="Details" asp-route-id="@game.Id">@game.Name</a></td>
             <td>@string.Join(", ", game.Categories.Select(category => category.Name))</td>
         </tr>
     }

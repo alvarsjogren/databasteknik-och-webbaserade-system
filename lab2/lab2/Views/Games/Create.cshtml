@@ -1,0 +1,13 @@
+@model Game
+@{
+    ViewData["Title"] = "Create Game";
+}
+
+<form asp-action="Create" method="post">
+    <label asp-for="Name">Game name</label>
+    <input asp-for="Name" class="form-control" />
+    <label asp-for="HoursPlayed">Hours played</label>
+    <input asp-for="HoursPlayed" class="form-control" />
+    
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
