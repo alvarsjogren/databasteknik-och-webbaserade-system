@@ -7,6 +7,8 @@ public class GamesController : Controller
 {
     public IActionResult Index()
     {
+        ViewBag.NumberOfGames = GameLibrary.Games.Count;
+        ViewData["TotalHoursPlayed"] = GameLibrary.Games.Sum(game => game.HoursPlayed);
         return View(GameLibrary.Games);
     }
     public IActionResult Details(int id)
@@ -18,5 +20,13 @@ public class GamesController : Controller
     {
         return View();
     }
-    
+
+    [HttpPost]
+    public IActionResult Create(Game game)
+    {
+        game.Id = GameLibrary.Games.Count + 1;
+        GameLibrary.Games.Add(game);
+        return RedirectToAction("Index");
+    }
+
 }

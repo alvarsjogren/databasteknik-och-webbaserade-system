@@ -5,6 +5,8 @@
 
 <div class="text-center">
     <h1 class="display-4">Welcome, here you can see my games</h1>
+    <p class="lead text-body-secondary mb-1">Number of games: <strong>@ViewBag.NumberOfGames</strong></p>
+    <p class="lead text-body-secondary mb-4">Total game hours played: <strong>@ViewData["TotalHoursPlayed"]</strong></p>
 </div>
 
 <table class="table">
@@ -13,14 +15,13 @@
         <th>Name</th>
         <th>Category</th>
     </tr>
-    
     @foreach (var game in Model)
     {
         <tr>
             <td>@game.Id</td>
-            
             <td><a asp-action="Details" asp-route-id="@game.Id">@game.Name</a></td>
             <td>@string.Join(", ", game.Categories.Select(category => category.Name))</td>
         </tr>
     }
 </table>
+<a asp-action="Create" class="btn btn-primary">Create new game entry</a>
