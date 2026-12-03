@@ -2,12 +2,21 @@
 @{
     ViewData["Title"] = "My Games";
 }
+@if (ViewBag.Username == null)
+{
+    ViewBag.Username = "User";
+}
 
 <div class="text-center">
-    <h1 class="display-4">Welcome, here you can see my games</h1>
+    <h1 class="display-4">Welcome, @ViewBag.Username</h1>
     <p class="lead text-body-secondary mb-1">Number of games: <strong>@ViewBag.NumberOfGames</strong></p>
     <p class="lead text-body-secondary mb-4">Total game hours played: <strong>@ViewData["TotalHoursPlayed"]</strong></p>
 </div>
+
+<form asp-action="SaveUsername" method="post">
+    <input name="username" class="form-control" placeholder="Your name" />
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
 
 <table class="table">
     <tr>
